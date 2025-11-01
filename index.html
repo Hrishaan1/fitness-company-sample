@@ -1,1 +1,425 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>FlexZone Fitness — Train Hard. Stay Strong.</title>
+		<meta name="description" content="FlexZone Fitness — local gym & training studio. Expert-led workouts, community, and premium facilities." />
+
+		<!-- Poppins font (weights 400,600,700) -->
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+		<!-- TailwindCSS CDN -->
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			// Tailwind config to match global design tokens
+			tailwind.config = {
+				theme: {
+					extend: {
+						fontFamily: { poppins: ['Poppins', 'ui-sans-serif', 'system-ui'] },
+						colors: {
+							primary: '#1E3A8A',
+							accent: '#3B82F6',
+							background: '#F9FAFB',
+							text: '#111827'
+						},
+						maxWidth: {
+							'6xl': '72rem'
+						}
+					}
+				}
+			}
+		</script>
+
+		<style>
+			:root{--primary:#1E3A8A;--accent:#3B82F6;--bg:#F9FAFB;--text:#111827}
+			html,body{height:100%}
+			body{font-family: Poppins, system-ui, -apple-system, 'Segoe UI', Arial; background:var(--bg); color:var(--text)}
+			/* Utility classes that match the brief (small additions) */
+			.card-style{border-radius:1rem; box-shadow:0 10px 20px rgba(17,24,39,0.08)}
+			.transition-smooth{transition:all .3s ease-in-out}
+		</style>
+	</head>
+	<body class="antialiased leading-relaxed">
+
+		<!-- NAVBAR -->
+		<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur bg-white/60 shadow-sm">
+			<div class="max-w-6xl mx-auto flex items-center justify-between h-16 px-6">
+				<a href="#home" class="text-xl font-bold text-primary">FlexZone Fitness</a>
+
+				<nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+					<a href="#home" class="text-text hover:text-accent transition">Home</a>
+					<a href="#classes" class="text-text hover:text-accent transition">Classes</a>
+					<a href="#trainers" class="text-text hover:text-accent transition">Trainers</a>
+					<a href="#pricing" class="text-text hover:text-accent transition">Pricing</a>
+					<a href="#contact" class="text-text hover:text-accent transition">Contact</a>
+				</nav>
+
+				<div class="hidden md:flex items-center gap-3">
+					<a href="#pricing" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-2 text-sm shadow hover:scale-105 transition">Join Now</a>
+				</div>
+
+				<!-- Mobile menu button -->
+				<button id="nav-toggle" class="md:hidden p-2 rounded-lg transition focus:outline-none" aria-label="Toggle menu" aria-expanded="false">
+					<svg id="nav-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16" />
+					</svg>
+					<svg id="nav-close" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+			</div>
+
+			<!-- Mobile menu (absolutely positioned under the header) -->
+			<div id="mobile-menu" class="md:hidden bg-white/90 backdrop-blur shadow-lg hidden absolute left-0 right-0 top-full">
+				<div class="px-6 pt-4 pb-6 flex flex-col gap-4">
+					<a href="#home" class="block font-medium">Home</a>
+					<a href="#classes" class="block font-medium">Classes</a>
+					<a href="#trainers" class="block font-medium">Trainers</a>
+					<a href="#pricing" class="block font-medium">Pricing</a>
+					<a href="#contact" class="block font-medium">Contact</a>
+					<a href="#pricing" class="mt-2 inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-4 py-2 text-sm text-center">Join Now</a>
+				</div>
+			</div>
+		</header>
+
+	<!-- HERO -->
+	<main id="home" class="pt-16">
+			<section class="relative">
+				<div class="absolute inset-0">
+					<!-- hero image removed to avoid external loading
+						 original: https://images.unsplash.com/photo-1558611848-73f7eb4001d6?q=80&w=2000&auto=format&fit=crop -->
+					<!-- Decorative gradient background replaces hero photo -->
+					<div class="w-full h-[60vh] md:h-[72vh] bg-gradient-to-br from-primary/10 via-accent/8 to-transparent"></div>
+					<div class="absolute inset-0 bg-gradient-to-b from-[rgba(30,58,138,0.35)] to-[rgba(0,0,0,0.45)]"></div>
+				</div>
+
+				<div class="relative max-w-6xl mx-auto py-20 px-6 flex items-center justify-center h-[60vh] md:h-[72vh]">
+					<div class="text-center text-white">
+						<h1 class="text-3xl md:text-5xl font-bold leading-tight drop-shadow">Train Hard. Stay Strong. Join FlexZone Fitness.</h1>
+						<p class="mt-4 text-base md:text-lg max-w-2xl mx-auto">Transform your mind and body with expert-led workouts and a supportive community.</p>
+
+						<div class="mt-8 flex items-center justify-center gap-4">
+							<a href="#pricing" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-6 py-3 shadow-lg transform transition hover:scale-105 hover:shadow-2xl">Join Now</a>
+							<a href="#classes" class="inline-block bg-white/20 text-white font-semibold rounded-full px-5 py-3 backdrop-blur transition hover:bg-white/30">View Classes</a>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ABOUT -->
+			<section id="about" class="py-20 px-6">
+				<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+					<div>
+						<h2 class="text-2xl font-bold text-primary">Why FlexZone?</h2>
+						<p class="mt-4 text-gray-700">We’re more than a gym — we’re a community dedicated to helping you achieve your goals.</p>
+						<p class="mt-3 text-gray-700">From personal training to open gym sessions, FlexZone delivers a premium experience for every fitness level.</p>
+
+						<div class="mt-6">
+							<a href="#contact" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-3 transition transform hover:scale-105">Book a Free Trial</a>
+						</div>
+					</div>
+
+					<div class="rounded-2xl overflow-hidden shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl">
+						<!-- about image placeholder (original below) -->
+						<!-- original: https://images.unsplash.com/photo-1571019613445-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop -->
+						<span class="w-full h-80 bg-gradient-to-br from-primary/6 to-accent/6 flex items-center justify-center text-sm text-gray-600">Image placeholder</span>
+					</div>
+				</div>
+			</section>
+
+			<!-- CLASSES -->
+			<section id="classes" class="py-20 px-6 bg-white">
+				<div class="max-w-6xl mx-auto">
+					<h2 class="text-2xl font-bold text-primary text-center">Our Classes</h2>
+					<p class="text-center text-gray-600 mt-3">High-energy sessions crafted for every level — strength, endurance, mobility, and coaching.</p>
+
+					<div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-6">
+						<!-- Card 1 -->
+						<article class="card-style rounded-2xl overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-xl bg-white">
+							<!-- original: https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=900&auto=format&fit=crop -->
+							<span class="w-full h-44 block bg-gray-200" aria-hidden="true"></span>
+							<div class="p-6">
+								<h3 class="font-semibold text-lg">Strength Training</h3>
+								<p class="mt-2 text-gray-600 text-sm">Build power and muscle with progressive resistance programs led by expert coaches.</p>
+							</div>
+						</article>
+
+						<!-- Card 2 -->
+						<article class="card-style rounded-2xl overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-xl bg-white">
+							<!-- original: https://images.unsplash.com/photo-1546484959-f94b099d5d20?q=80&w=900&auto=format&fit=crop -->
+							<span class="w-full h-44 block bg-gray-200" aria-hidden="true"></span>
+							<div class="p-6">
+								<h3 class="font-semibold text-lg">HIIT & Conditioning</h3>
+								<p class="mt-2 text-gray-600 text-sm">Short, intense workouts that maximize calorie burn and cardiovascular fitness.</p>
+							</div>
+						</article>
+
+						<!-- Card 3 -->
+						<article class="card-style rounded-2xl overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-xl bg-white">
+							<!-- original: https://images.unsplash.com/photo-1558611848-73f7eb4001d6?q=80&w=900&auto=format&fit=crop -->
+							<span class="w-full h-44 block bg-gray-200" aria-hidden="true"></span>
+							<div class="p-6">
+								<h3 class="font-semibold text-lg">Yoga & Mobility</h3>
+								<p class="mt-2 text-gray-600 text-sm">Improve flexibility, recovery, and movement quality with coached mobility sessions.</p>
+							</div>
+						</article>
+
+						<!-- Card 4 -->
+						<article class="card-style rounded-2xl overflow-hidden transition-smooth hover:-translate-y-1 hover:shadow-xl bg-white">
+							<!-- original: https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=900&auto=format&fit=crop -->
+							<span class="w-full h-44 block bg-gray-200" aria-hidden="true"></span>
+							<div class="p-6">
+								<h3 class="font-semibold text-lg">Personal Coaching</h3>
+								<p class="mt-2 text-gray-600 text-sm">1-on-1 coaching programs tailored to your goals and schedule.</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- TRAINERS -->
+			<section id="trainers" class="py-20 px-6">
+				<div class="max-w-6xl mx-auto text-center">
+					<h2 class="text-2xl font-bold text-primary">Meet Our Trainers</h2>
+					<p class="text-gray-600 mt-2">Expert coaches who care about your progress.</p>
+
+					<div class="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+						<!-- Trainer 1 -->
+						<article class="bg-white rounded-2xl overflow-hidden text-left shadow-lg transition-smooth hover:-translate-y-1">
+							<div class="overflow-hidden">
+								<!-- original: https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=900&auto=format&fit=crop -->
+								<span class="w-full h-56 block bg-gray-200" aria-hidden="true"></span>
+							</div>
+							<div class="p-5">
+								<h3 class="font-semibold">Ava Martinez</h3>
+								<p class="text-sm text-gray-600">Certified Strength Coach — "Push your limits, safely."</p>
+							</div>
+						</article>
+
+						<!-- Trainer 2 -->
+						<article class="bg-white rounded-2xl overflow-hidden text-left shadow-lg transition-smooth hover:-translate-y-1">
+							<div class="overflow-hidden">
+								<!-- original: https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop -->
+								<span class="w-full h-56 block bg-gray-200" aria-hidden="true"></span>
+							</div>
+							<div class="p-5">
+								<h3 class="font-semibold">Marcus Lee</h3>
+								<p class="text-sm text-gray-600">HIIT Specialist — "Intensity meets structure."</p>
+							</div>
+						</article>
+
+						<!-- Trainer 3 -->
+						<article class="bg-white rounded-2xl overflow-hidden text-left shadow-lg transition-smooth hover:-translate-y-1">
+							<div class="overflow-hidden">
+								<!-- original: https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=900&auto=format&fit=crop -->
+								<span class="w-full h-56 block bg-gray-200" aria-hidden="true"></span>
+							</div>
+							<div class="p-5">
+								<h3 class="font-semibold">Lena Park</h3>
+								<p class="text-sm text-gray-600">Yoga & Mobility Coach — "Move better, feel better."</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- PRICING -->
+			<section id="pricing" class="py-20 px-6 bg-white">
+				<div class="max-w-6xl mx-auto text-center">
+					<h2 class="text-2xl font-bold text-primary">Membership Plans</h2>
+					<p class="text-gray-600 mt-2">Simple pricing. No long-term commitments.</p>
+
+					<div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+						<!-- Basic -->
+						<article class="bg-white rounded-2xl p-6 shadow-lg transition-smooth hover:-translate-y-1">
+							<h3 class="text-lg font-semibold">Basic Plan</h3>
+							<p class="mt-2 text-3xl font-bold">$29<span class="text-sm font-medium">/mo</span></p>
+							<p class="mt-3 text-gray-600">Access to gym floor & group sessions</p>
+							<div class="mt-6">
+								<a href="#contact" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-2">Choose</a>
+							</div>
+						</article>
+
+						<!-- Standard (featured) -->
+						<article class="bg-white rounded-2xl p-6 shadow-xl transform scale-105 border-2 border-accent transition-smooth">
+							<div class="flex items-center justify-between">
+								<h3 class="text-lg font-semibold">Standard Plan</h3>
+								<span class="text-sm font-medium text-accent">Most Popular</span>
+							</div>
+							<p class="mt-2 text-3xl font-bold">$49<span class="text-sm font-medium">/mo</span></p>
+							<p class="mt-3 text-gray-600">All Basic features + 2 personal sessions</p>
+							<div class="mt-6">
+								<a href="#contact" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-2">Choose</a>
+							</div>
+						</article>
+
+						<!-- Premium -->
+						<article class="bg-white rounded-2xl p-6 shadow-lg transition-smooth hover:-translate-y-1">
+							<h3 class="text-lg font-semibold">Premium Plan</h3>
+							<p class="mt-2 text-3xl font-bold">$69<span class="text-sm font-medium">/mo</span></p>
+							<p class="mt-3 text-gray-600">Unlimited access + 1-on-1 coaching</p>
+							<div class="mt-6">
+								<a href="#contact" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-2">Choose</a>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<!-- GALLERY -->
+			<section id="gallery" class="py-20 px-6">
+				<div class="max-w-6xl mx-auto text-center">
+					<h2 class="text-2xl font-bold text-primary">Inside the Zone</h2>
+					<p class="text-gray-600 mt-2">Get a glimpse of our space and community.</p>
+
+					<div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4">
+						<img src="https://images.unsplash.com/photo-1558611848-73f7eb4001d6?q=80&w=800&auto=format&fit=crop" alt="Gym" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+						<img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" alt="Weights" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+						<img src="https://images.unsplash.com/photo-1546484959-f94b099d5d20?q=80&w=800&auto=format&fit=crop" alt="Class" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+						<img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=800&auto=format&fit=crop" alt="Coach" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+						<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800&auto=format&fit=crop" alt="Yoga" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+						<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Group" class="w-full h-44 object-cover rounded-2xl transition-transform hover:scale-105" />
+					</div>
+				</div>
+			</section>
+
+			<!-- CONTACT -->
+			<section id="contact" class="py-20 px-6 bg-gradient-to-r from-[rgba(30,58,138,0.06)] to-white">
+				<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+					<div>
+						<h2 class="text-2xl font-bold text-primary">Get in Touch</h2>
+						<p class="mt-3 text-gray-700">Ready to start your transformation? Reach out today.</p>
+
+						<div class="mt-6 text-sm text-gray-600">
+							<p><strong>Address:</strong> 123 Flex St, Your City</p>
+							<p class="mt-1"><strong>Phone:</strong> (555) 123-4567</p>
+							<p class="mt-1"><strong>Email:</strong> hello@flexzone.com</p>
+						</div>
+					</div>
+
+					<div>
+						<!-- Contact form (update Formspree ID) -->
+						<form action="https://formspree.io/f/your-form-id" method="POST" class="bg-white p-6 rounded-2xl shadow-lg">
+							<!-- TODO: replace `your-form-id` above with your Formspree form ID -->
+							<label class="block text-sm font-medium">Name</label>
+							<input name="name" required class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" />
+
+							<label class="block text-sm font-medium mt-4">Email</label>
+							<input type="email" name="email" required class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" />
+
+							<label class="block text-sm font-medium mt-4">Message</label>
+							<textarea name="message" rows="4" required class="mt-1 w-full rounded-lg border px-3 py-2 text-sm"></textarea>
+
+							<div class="mt-4">
+								<button type="submit" class="inline-block bg-gradient-to-r from-primary to-accent text-white font-bold rounded-full px-5 py-2">Send Message</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</section>
+
+		</main>
+
+		<!-- FOOTER -->
+		<footer class="mt-12 bg-primary text-white">
+			<div class="max-w-6xl mx-auto py-10 px-6 grid md:grid-cols-3 gap-6">
+				<div>
+					<h3 class="font-bold text-lg">FlexZone Fitness</h3>
+					<p class="mt-2 text-sm">Stronger every day.</p>
+				</div>
+
+				<div class="">
+					<nav class="flex flex-col gap-2 text-sm">
+						<a href="#home">Home</a>
+						<a href="#classes">Classes</a>
+						<a href="#trainers">Trainers</a>
+						<a href="#pricing">Pricing</a>
+						<a href="#contact">Contact</a>
+					</nav>
+				</div>
+
+				<div class="text-sm">
+					<p><strong>Contact</strong></p>
+					<p class="mt-2">hello@flexzone.com</p>
+					<div class="mt-3 flex items-center gap-3">
+						<!-- Placeholder social icons (links) -->
+						<a href="#" aria-label="Instagram" class="hover:opacity-80">Instagram</a>
+						<a href="#" aria-label="YouTube" class="hover:opacity-80">YouTube</a>
+						<a href="mailto:hello@flexzone.com" class="hover:opacity-80">Email</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="border-t border-primary/30">
+				<div class="max-w-6xl mx-auto py-4 px-6 text-sm text-white/90">&copy; 2025 FlexZone Fitness</div>
+			</div>
+		</footer>
+
+		<!-- Inline JS for mobile menu + smooth scrolling -->
+		<script>
+			// Elements
+			const navToggle = document.getElementById('nav-toggle');
+			const mobileMenu = document.getElementById('mobile-menu');
+			const navOpenIcon = document.getElementById('nav-open');
+			const navCloseIcon = document.getElementById('nav-close');
+			const headerEl = document.querySelector('header');
+
+			// Helpers
+			function isMenuOpen(){
+				return mobileMenu && !mobileMenu.classList.contains('hidden');
+			}
+			function openMenu(){
+				mobileMenu.classList.remove('hidden');
+				navCloseIcon.classList.remove('hidden');
+				navOpenIcon.classList.add('hidden');
+				navToggle && navToggle.setAttribute('aria-expanded', 'true');
+				mobileMenu && mobileMenu.setAttribute('aria-hidden', 'false');
+			}
+			function closeMenu(){
+				mobileMenu.classList.add('hidden');
+				navCloseIcon.classList.add('hidden');
+				navOpenIcon.classList.remove('hidden');
+				navToggle && navToggle.setAttribute('aria-expanded', 'false');
+				mobileMenu && mobileMenu.setAttribute('aria-hidden', 'true');
+			}
+
+			// Toggle handler
+			navToggle && navToggle.addEventListener('click', () => {
+				if(isMenuOpen()) closeMenu(); else openMenu();
+			});
+
+			// Close menu on resize or on scroll (mobile)
+			function closeMenuIfOpen(){ if(isMenuOpen()) closeMenu(); }
+			window.addEventListener('resize', closeMenuIfOpen);
+			window.addEventListener('scroll', () => {
+				if(window.innerWidth < 768) closeMenuIfOpen();
+			});
+
+			// Smooth scrolling for anchor links with header offset
+			document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+				anchor.addEventListener('click', function (e) {
+					const href = this.getAttribute('href');
+					if(href.length > 1){
+						e.preventDefault();
+						const targetEl = document.querySelector(href);
+						if(!targetEl) return;
+						const headerHeight = headerEl ? headerEl.offsetHeight : 0;
+						const offset = 8; // small gap under header
+						const targetY = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight - offset;
+						window.scrollTo({ top: targetY, behavior: 'smooth' });
+						// close mobile menu on nav click
+						closeMenuIfOpen();
+					}
+				});
+			});
+
+			// Initialize ARIA states
+			if(navToggle) navToggle.setAttribute('aria-expanded', 'false');
+			if(mobileMenu) mobileMenu.setAttribute('aria-hidden', 'true');
+		</script>
+
+		<!-- Inline notes: Update image sources and Formspree ID in the form action above. -->
+	</body>
+</html>
 
